@@ -70,16 +70,24 @@ function applyStaging() {
   } else if (scene === 'craft') {
     clearCampNodes();
     S.day = 2; S.t = 66; S.weather = 'Clear';
-    p.x = 30.5; p.y = 22.5; face(-1.2);
-    setNeed('health', 96); setNeed('hunger', 83); setNeed('thirst', 88); setNeed('warmth', 95); setNeed('energy', 86);
-    give('wood', 18); give('stone', 11); give('fibre', 5); give('berries', 3);
+    /* Facing south puts the placed snare on the camera side of the player,
+       where the frame can actually see it (a north tile hides behind him). */
+    p.x = 30.5; p.y = 22.5; face(1.1);
+    /* Hunger sits well below the cover scene's: the morning's work shows. */
+    setNeed('health', 96); setNeed('hunger', 47); setNeed('thirst', 88); setNeed('warmth', 95); setNeed('energy', 86);
+    /* Stocked BEFORE the craft: the snare below is made and placed through
+       the game's own craft + build paths, so the log lines, the panel's
+       counts and the hotbar all read the real post-spend state — Fibre 5→2
+       and Wood 15→14 for the kit, the kit itself spent on the placed snare. */
+    give('wood', 15); give('stone', 11); give('fibre', 5); give('berries', 3);
     p.stats.crafts = 3; p.stats.gathered = 31;
-    S.panel = 'craft';
-    S.stagedCam = { x: 30.5, y: 22.5, zoom: 1.05 };
     stageLog([
       ['+1 Wood — Tree has 2 hits left', 'good'],
-      ['You crafted a Stone Axe.', 'good'],
     ]);
+    craftRecipe('snareKit');
+    placeStructure('snare');
+    S.panel = 'craft';
+    S.stagedCam = { x: 30.5, y: 22.5, zoom: 1.05 };
   } else if (scene === 'night') {
     clearCampNodes();
     S.day = 4; S.t = 258; S.weather = 'Clear';
