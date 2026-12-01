@@ -28,6 +28,9 @@ function costText(cost) {
     return label + ' ' + cost[k] + (have < cost[k] ? ' <span class="lack">(have ' + have + ')</span>' : '');
   }).join(' · ');
 }
+function paidText(cost) {
+  return Object.keys(cost).map(k => (k === 'flint' ? 'Flint' : ITEM_LABEL[k]) + ' ' + cost[k]).join(' · ');
+}
 function onHandText() {
   const inv = S.player.inv;
   return 'On hand: ' + ['wood', 'stone', 'fibre', 'berries'].map(k => ITEM_LABEL[k] + ' ' + (inv[k] || 0)).join(' · ');
@@ -62,24 +65,32 @@ function craftRecipe(id) {
   for (const k in cost) p.inv[k] -= cost[k];
   p.stats.crafts++;
   addXP('crafting', 10);
+  let ledgerGain = null;
   if (r.kind === 'tool') {
     p.tools[r.id] = true;
     logLine('You crafted a ' + r.name + '.', 'good');
     toast('Crafted: ' + r.name);
+    ledgerGain = r.name + ' — ' + r.desc.replace(/\.$/, '');
   } else if (r.kind === 'kit') {
     p.inv[r.id] = (p.inv[r.id] || 0) + 1;
     logLine('You packed a ' + r.name + '. Press B or V to build it.', 'good');
+    ledgerGain = r.name + ' — ' + r.desc.replace(/\.$/, '');
   } else if (r.kind === 'cook') {
     const fire = litFireWithin(p.x, p.y, 3);
     fire.queued = true; fire.queuedT = 6;
     logLine('You set the meal over the fire. (6s)', 'good');
+    ledgerGain = 'Cooked Meal — ready in ' + fire.queuedT + 's';
   } else if (r.kind === 'rack') {
-    for (const st of S.structures) if (st.type === 'rack' && dist(p.x, p.y, st.x + 0.5, st.y + 0.5) <= 3 && !st.contents) { st.contents = 'meat'; st.timer = 20; break; }
+    let hung = null;
+    for (const st of S.structures) if (st.type === 'rack' && dist(p.x, p.y, st.x + 0.5, st.y + 0.5) <= 3 && !st.contents) { st.contents = 'meat'; st.timer = 20; hung = st; break; }
     logLine('You hang the meat on the rack. (20s)', 'good');
+    if (hung) ledgerGain = 'Jerky — ready in ' + hung.timer + 's';
   } else {
     p.inv[r.id] = (p.inv[r.id] || 0) + 1;
     logLine('You crafted a ' + r.name + '.', 'good');
+    ledgerGain = r.name + ' — ' + r.desc.replace(/\.$/, '');
   }
+  if (ledgerGain) noteConsequence(paidText(r.cost), ledgerGain);
   if (S.panel === 'craft') renderCraftPanel();
   if (S.panel === 'bag') syncBagPanel();
 }

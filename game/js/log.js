@@ -20,6 +20,37 @@ function renderLog() {
   }
 }
 
+/* ---------------- consequence ledger ----------------
+   One line pairing the real cost of the last trade-off action with the
+   survival gain it bought, in the game's own numbers. Live play fades it
+   after ~4s; staged scenes pin it (their screenshots freeze the moment). */
+function noteConsequence(paid, gain) {
+  S.lastConsequence = { paid: paid, gain: gain, at: S.time };
+  renderLedger();
+}
+
+let ledgerText = '';
+function renderLedger() {
+  const box = el('ledger');
+  if (!box) return;
+  const c = S.lastConsequence;
+  const show = !!c && (S.stagedScene || (S.time - c.at) <= 4);
+  if (!show) { box.classList.add('hidden'); ledgerText = ''; return; }
+  const text = c.paid + '|' + c.gain;
+  if (text !== ledgerText) {
+    ledgerText = text;
+    box.innerHTML = '';
+    const paid = document.createElement('span');
+    paid.className = 'led-paid'; paid.textContent = 'PAID ' + c.paid;
+    const arrow = document.createElement('span');
+    arrow.className = 'led-arrow'; arrow.textContent = '→';
+    const gain = document.createElement('span');
+    gain.className = 'led-gain'; gain.textContent = 'GAIN ' + c.gain;
+    box.append(paid, arrow, gain);
+  }
+  box.classList.remove('hidden');
+}
+
 function toast(text) {
   const box = document.getElementById('toasts');
   if (!box) return;

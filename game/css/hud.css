@@ -103,6 +103,19 @@
 }
 @keyframes toastIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; } }
 
+/* Consequence ledger: the last trade-off's cost vs the survival it bought. */
+#ledger {
+  position: absolute; top: 170px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 10px; align-items: center; white-space: nowrap;
+  background: linear-gradient(rgba(38,30,20,.95), rgba(24,19,13,.95));
+  border: 1px solid rgba(255,184,77,.85); border-radius: 12px;
+  padding: 8px 18px; font-size: 16.5px; letter-spacing: .4px;
+  box-shadow: 0 8px 26px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,240,200,.15);
+}
+.led-paid { color: #ff9d7a; font-weight: bold; }
+.led-arrow { color: #cbbd93; }
+.led-gain { color: #a5e08a; font-weight: bold; }
+
 #prompt {
   position: absolute; bottom: 118px; left: 50%; transform: translateX(-50%);
   background: linear-gradient(rgba(38,30,20,.92), rgba(24,19,13,.92)); border: 1px solid rgba(198,158,92,.55); border-radius: 10px;

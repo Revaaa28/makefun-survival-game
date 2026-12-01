@@ -50,6 +50,16 @@ function placeStructure(type) {
   S.structures.push(st);
   p.stats.builds++;
   addXP('crafting', 8);
+  if (kit) {
+    const gains = {
+      campfire: 'cook & warm beside it once lit (1 Wood)',
+      tent: 'sleep through the night — Energy to 88',
+      cabin: 'sleep soundly — Energy to 100, +14 Health',
+      rack: 'dries raw meat into jerky',
+      snare: 'a rabbit every ' + st.timer + 's',
+    };
+    if (gains[type]) noteConsequence(KIT_LABEL[kit] + ' 1', gains[type]);
+  }
   logLine('You built a ' + STRUCT_DEFS[type].name + '.', 'good');
   if (type === 'cabin') fireMilestone('cabinRaised');
   if (type === 'beacon') { fireMilestone('beaconReady'); toast('Beacon built — light it at a campfire'); }
@@ -94,6 +104,7 @@ function placeStructureBeaconAt(tx, ty) {
   addXP('crafting', 8);
   logLine('You built the Rescue Beacon. Light it from a campfire.', 'good');
   fireMilestone('beaconReady');
+  noteConsequence(paidText(BEACON_COST), 'Rescue Beacon — light it to be rescued');
   toast('Beacon built — light it at a campfire');
   refreshHUD();
 }

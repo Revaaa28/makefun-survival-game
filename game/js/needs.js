@@ -98,6 +98,7 @@ function updateNeeds(dt) {
 function eatItem(id) {
   const p = S.player, n = p.needs;
   if (p.inv[id] <= 0) return false;
+  const before = { hunger: n.hunger, thirst: n.thirst, health: n.health };
   const firstMeal = p.stats.meals === 0;
   if (id === 'berries') { n.hunger += 16; n.thirst += 4; }
   else if (id === 'rawMeat') {
@@ -117,6 +118,12 @@ function eatItem(id) {
   if (firstMeal) fireMilestone('firstMeal');
   n.hunger = clamp(n.hunger, 0, 100); n.thirst = clamp(n.thirst, 0, 100);
   if (n.health <= 0) damageHealth(0.01, 'sickness');
+  const gains = [];
+  for (const [key, label] of [['hunger', 'Hunger'], ['thirst', 'Thirst'], ['health', 'Health']]) {
+    const d = Math.round(n[key] - before[key]);
+    if (d) gains.push(label + ' ' + (d > 0 ? '+' : '') + d);
+  }
+  if (gains.length) noteConsequence(ITEM_LABEL[id] + ' 1', gains.join(' · '));
   return true;
 }
 function drinkWater() {
@@ -127,19 +134,27 @@ function drinkWater() {
 function useBandage() {
   const p = S.player;
   if (p.inv.bandage <= 0) return false;
+  const before = p.needs.health;
   p.inv.bandage--;
   p.needs.health = Math.min(maxHealth(), p.needs.health + 28);
   addXP('survival', 6);
   logLine('You bind your wounds. (+28 health)', 'good');
+  const d = Math.round(p.needs.health - before);
+  if (d) noteConsequence('Bandage 1', 'Health +' + d);
   return true;
 }
 function useRepairKit() {
   const p = S.player;
   if (p.inv.repairKit <= 0) return false;
+  const beforeH = p.needs.health, beforeW = p.needs.warmth;
   p.inv.repairKit--;
   p.needs.health = Math.min(maxHealth(), p.needs.health + 15);
   p.needs.warmth = clamp(p.needs.warmth + 30, 0, 100);
   logLine('You patch yourself up and warm your hands. (+15 health, +30 warmth)', 'good');
+  const gains = [];
+  const dh = Math.round(p.needs.health - beforeH); if (dh) gains.push('Health +' + dh);
+  const dw = Math.round(p.needs.warmth - beforeW); if (dw) gains.push('Warmth +' + dw);
+  if (gains.length) noteConsequence('Repair Kit 1', gains.join(' · '));
   return true;
 }
 function lightTorchItem() {
@@ -148,6 +163,7 @@ function lightTorchItem() {
   p.inv.torch--;
   p.hasTorchLit = true;
   logLine('You light a torch. The dark pulls back a little.', 'good');
+  noteConsequence('Torch 1', 'Light and warmth while it burns');
   return true;
 }
 

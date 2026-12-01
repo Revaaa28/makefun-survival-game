@@ -107,13 +107,14 @@ function doInteract() {
       st.fuel = 120; st.lit = true;
       logLine('The campfire catches. Warmth and safety, for a while.', 'good');
       fireMilestone('firstFire');
+      noteConsequence('Wood 1', 'firelight for ' + st.fuel + 's — cooking, warmth, wolves held back');
       toast('Campfire lit');
       return;
     }
     if (beaconBuilt() && !beaconBuilt().lit) { tryLightBeacon(); return; }
     if (st.fuel < 30 && p.inv.wood > 0) {
       startChannel('refuel', refuelTime(), 'Feeding the fire…', () => {
-        if (p.inv.wood > 0) { p.inv.wood--; st.fuel += 60; logLine('You feed the fire. (+60s)', 'good'); }
+        if (p.inv.wood > 0) { const before = st.fuel; p.inv.wood--; st.fuel += 60; logLine('You feed the fire. (+60s)', 'good'); noteConsequence('Wood 1', 'firelight +' + (st.fuel - before) + 's'); }
       });
       return;
     }

@@ -89,6 +89,7 @@ function resetState(seed) {
   S.logLines = []; S.milestones = []; S.placing = null; S.channel = null;
   S.saveTimer = 0; S.over = false; S.stagedScene = null; S.hoverTile = null;
   S.deathReason = ''; S.panel = null; S.promptText = ''; S.eDown = false;
+  S.lastConsequence = null;
   S.player = freshPlayer();
 }
 
@@ -206,6 +207,7 @@ function refreshHUD() {
     bar.val.textContent = Math.round(v);
   }
   updateGoalTracker();
+  renderLedger();
   refreshSlotBar();
   const prompt = el('prompt');
   if (S.promptText && S.screen === 'play') { prompt.innerHTML = S.promptText; prompt.classList.remove('hidden'); }
