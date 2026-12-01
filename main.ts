@@ -4,7 +4,7 @@
  * writes dossier.json via buildDossier from the vendored make.fun library.
  * Node 22 standard library only; deterministic across runs.
  */
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier, DossierError, type DossierCaps } from "./vendor/makefun-game.ts";
@@ -12,7 +12,10 @@ import { buildDossier, DossierError, type DossierCaps } from "./vendor/makefun-g
 const here = dirname(fileURLToPath(import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
-rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+for (const entry of readdirSync(out)) {
+  rmSync(join(out, entry), { recursive: true, force: true });
+}
 mkdirSync(join(out, "screenshots"), { recursive: true });
 cpSync(join(here, "game"), join(out, "game"), { recursive: true });
 if (existsSync(join(here, "screenshots"))) {
