@@ -1,0 +1,55 @@
+/* LASTLIGHT — base layout, screens and overlays */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #0d1424; }
+body { font-family: Georgia, 'Times New Roman', serif; color: #f3e9d2; }
+#wrap { position: fixed; inset: 0; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hidden { display: none !important; }
+
+/* warm grade wash at dawn/dusk, set from the renderer */
+#wash { position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: radial-gradient(ellipse at 50% 42%, rgba(255,150,60,.55), rgba(255,110,40,.18) 60%, transparent 78%);
+  opacity: 0; }
+#vignette { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(5,8,14,.38) 100%); }
+#hurt { position: absolute; inset: 0; pointer-events: none; z-index: 5;
+  background: radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(200,30,20,.55) 100%);
+  opacity: 0; }
+
+#hud { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+#hud button { pointer-events: auto; }
+
+/* ---- title / pause / end screens ---- */
+#title-screen, #pause-screen { position: absolute; inset: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(rgba(10,14,24,.55), rgba(10,14,24,.78)); }
+#end-screen { position: absolute; inset: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(rgba(10,14,24,.38), rgba(10,14,24,.66)); }
+.title-inner, .end-inner { text-align: center; max-width: 620px; padding: 34px 44px;
+  background: linear-gradient(165deg, rgba(43,32,20,.96), rgba(24,18,11,.97));
+  border: 1px solid rgba(255,184,77,.55); border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,240,200,.14); }
+#title-screen h1 { font-size: 64px; letter-spacing: 10px; color: #ffcf6e; font-weight: bold;
+  text-shadow: 0 0 26px rgba(255,160,50,.55), 0 3px 0 rgba(90,50,10,.8); }
+#title-screen .tagline { font-size: 21px; letter-spacing: 4px; color: #e8d9ae; margin-top: 4px; }
+#title-screen .pitch { margin: 18px auto 6px; font-size: 16.5px; line-height: 1.55; color: #d9c9a3; max-width: 480px; }
+#pause-screen h2, #end-screen h2 { font-size: 40px; letter-spacing: 4px; color: #ffcf6e;
+  text-shadow: 0 0 20px rgba(255,160,50,.45); }
+#end-sub { margin: 12px auto 4px; font-size: 16.5px; line-height: 1.55; color: #e9dcba; max-width: 500px; }
+.title-btns { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 20px; }
+.big-btn { font: inherit; font-size: 17px; letter-spacing: 1.5px; cursor: pointer;
+  color: #2a1f0d; background: linear-gradient(#ffcf6e, #d99a35);
+  border: 1px solid #6e4a12; border-radius: 10px; padding: 11px 34px; min-width: 250px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.55); transition: filter .15s; }
+.big-btn:hover { filter: brightness(1.12); }
+.big-btn.ghost { background: rgba(255,255,255,.07); color: #e8d9ae; border-color: rgba(198,158,92,.55);
+  box-shadow: none; }
+#howto { margin-top: 20px; text-align: left; font-size: 14.5px; line-height: 1.55; color: #cbbd93;
+  border-top: 1px solid rgba(198,158,92,.35); padding-top: 14px; }
+#howto p { margin-bottom: 9px; }
+#end-ledger { margin: 18px auto 20px; max-width: 400px; }
+#end-ledger .row { display: flex; justify-content: space-between; padding: 5px 4px;
+  border-bottom: 1px solid rgba(198,158,92,.22); font-size: 15.5px; color: #d9c9a3; }
+#end-ledger .row b { color: #ffcf6e; }
+#end-ledger .row.score { font-size: 18px; border-bottom: none; }

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LASTLIGHT — Survive the Valley</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/panels.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="600"></canvas>
+  <div id="wash"></div>
+  <div id="vignette"></div>
+  <div id="hurt"></div>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <span id="hud-day">Day 1 / 7</span>
+      <span id="hud-clock">06:20</span>
+      <span id="hud-weather">Clear</span>
+      <span id="hud-phase">Daylight</span>
+      <button id="btn-pause" class="hud-btn" title="Pause">II</button>
+    </div>
+
+    <div id="leftcol">
+      <div id="needs"></div>
+      <div id="goalTracker"></div>
+    </div>
+
+    <div id="log"></div>
+    <div id="toasts"></div>
+    <div id="placeHint" class="hidden"></div>
+    <div id="prompt" class="hidden"></div>
+    <div id="progressWrap" class="hidden">
+      <div id="progressBar"><div id="progressFill"></div></div>
+      <div id="progressLabel"></div>
+    </div>
+
+    <div id="inv-bar">
+      <div id="inv-strip"></div>
+      <button id="btn-bag" title="Backpack (B)"></button>
+    </div>
+
+    <div id="panel" class="hidden"></div>
+  </div>
+
+  <div id="title-screen">
+    <div class="title-inner">
+      <h1>LASTLIGHT</h1>
+      <div class="tagline">Survive the Valley</div>
+      <p class="pitch">Your plane went down in a wild valley. Last 7 days, raise the beacon, and light it before the light runs out.</p>
+      <div class="title-btns">
+        <button id="btn-start" class="big-btn">Start New Run</button>
+        <button id="btn-continue" class="big-btn hidden">Continue</button>
+        <button id="btn-howto" class="big-btn ghost">How to Play</button>
+      </div>
+      <div id="howto" class="hidden">
+        <p>Move — WASD / arrow keys. E — interact &amp; harvest (hold it). Space — attack. C — crafting. V — build menu. B / I — backpack &amp; skills. Esc / P — pause.</p>
+        <p>Gather wood, stone and fibre. Eat berries, drink at the river, fish and hunt for meat, cook at a campfire. Sleep in a tent or cabin. Wolves hunt at night — stay near firelight or carry a torch.</p>
+        <p>The Beacon recipe unlocks on Day 4 (or Crafting level 3). Build it, then light it with a torch beside a lit campfire on or before the end of Day 7 to be rescued.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="hidden">
+    <div class="title-inner">
+      <h2>Paused</h2>
+      <div class="title-btns">
+        <button id="btn-resume" class="big-btn">Resume</button>
+        <button id="btn-restart" class="big-btn ghost">Restart Run</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="end-screen" class="hidden">
+    <div class="end-inner">
+      <h2 id="end-title">RESCUED — Day 6</h2>
+      <p id="end-sub"></p>
+      <div id="end-ledger"></div>
+      <button id="btn-again" class="big-btn">Play Again</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/log.js"></script>
+<script src="js/world.js"></script>
+<script src="js/needs.js"></script>
+<script src="js/gather.js"></script>
+<script src="js/crafting.js"></script>
+<script src="js/building.js"></script>
+<script src="js/creatures.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/cycle.js"></script>
+<script src="js/progression.js"></script>
+<script src="js/player.js"></script>
+<script src="js/render.js"></script>
+<script src="js/input.js"></script>
+<script src="js/save.js"></script>
+<script src="js/staging.js"></script>
+</body>
+</html>
